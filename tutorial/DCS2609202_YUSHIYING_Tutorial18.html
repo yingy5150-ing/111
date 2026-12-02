@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><title>Results Calculator</title>
+<meta name=viewport content=width=device-width,initial-scale=1.0>
+
+</head>
+<body>
+<h1>Results Calculator</h1>
+<h3>Enter your marks for each type</h3>
+<table border="2" width="90%">
+<tr align="left">
+<td>Type</td>
+<td>Weight</td>
+<td>Marks</td>
+</tr>
+<tr align="left">
+<td>Assessment 1</td>
+<td>50%</td>
+<td><input type="number" id="mark1"></td>
+</tr>
+<tr align="left">
+<td>Assessment 2</td>
+<td>50%</td>
+<td><input type="number" id="mark2"></td>
+</tr>
+<tr align="center">
+<td colspan="2">Total Marks</td>
+<td id="total"></td>
+</tr>
+<tr align="center">
+<td colspan="2">Pass/Fail</td>
+<td id="result"></td>
+</tr>
+</table><br>
+<button onclick="showmessage()">Calculate</button>
+
+<script>
+ function showmessage() {
+  var mark1 = parseFloat(document.getElementById("mark1").value);
+  var mark2 = parseFloat(document.getElementById("mark2").value);
+
+  if (isNaN(mark1)) { mark1 = 0; }
+  if (isNaN(mark2)) { mark2 = 0; }
+
+  var total = mark1 + mark2;
+  document.getElementById("total").textContent = total;
+
+  var result = document.getElementById("result");
+  if (total >= 50) {
+   result.textContent = "PASS";
+   result.style.color = "green";
+    } else {
+       result.textContent = "FAIL";
+       result.style.color = "red";
+    }
+  }
+  </script>
+</body>
+</html>

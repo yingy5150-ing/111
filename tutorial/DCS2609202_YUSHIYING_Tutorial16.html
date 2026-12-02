@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QuizLesson16</title>
+<link rel="icon" href="hirono.jpg" type="image/jpg">
+<meta name=viewport content=width=device-width, initial-scale=1.0>
+<script>
+function validateForm(){
+ //to validate text - do not allow empty 
+ let x = document.MyFirstForm.fname.value;
+ if(x==""){
+ alert("Please provide your First Name!");
+ return false;
+ }
+
+ //to validate text - only allow alphabet characters
+ let y=document.MyFirstForm.lname.value;
+ var letters=/^[A-Za-z]/;
+ if(!y.match(letters))
+{
+alert("Please input alphabet characters for Last Name.");
+return false;
+}
+
+if((document.MyFirstForm.gender[0].checked==false) && (document.MyFirstForm.gender[1].checked==false))
+{
+alert("Please choose Gender: Male or Female");
+return false;
+}
+let subjects=document.MyFirstForm.fav_sub;
+let checked=false;
+for(let i=0; i<subjects.length; i++){
+if(subjects[i].checked){
+checked=true;
+break;
+}
+}
+if(!checked){
+alert("No Checkbox is checked");
+return False;
+}
+return true;
+}
+</script>
+</head>
+<body topmargin=50>
+<center>
+<form name=MyFirstForm onsubmit="return validateForm()">
+<p style="color:#696969;font-family:Nunito;
+font-size:160%;
+text-align:center;
+width:80%;height:40%;">
+<br>
+<table style="border-collape:1;width:80%;">
+<tr>
+<th>DCS3003 Website Design Course Survey</th>
+
+<table style="border:1px solid black;boder-collapse:collapse;">
+<tr>
+<td style="color:blue;"><b><u>Personal detail</u></b></td>
+</tr>
+<br>
+<tr>
+<td><b>Student ID:</b></td>
+<td><input type=text name=id></td>
+<td><b>Student Name:</b></td>
+<td><input type=text name=lname&fname></td>
+</tr>
+<tr><td><b>Email address:</b></td>
+<td><input type=email></td>
+<td><b>IC No.:</b></td>
+<td><input type=text></td>
+</tr>
+<tr>
+<td><b>Course:</td><td><select>
+<option value="0">-List of Courses-</option>
+<option value="DCS" selected>Diploma in Computer Science</option>
+
+<optgroup label="Diploma in Computer Science">
+<option value="DCS_S1">Semester 1</option>
+<option value="DCS_S2">Semester 2</option>
+<option value="DCS_S3">Semester 3</option>
+<option value="DCS_S4">Semester 4</option>
+<option value="DCS_S5">Semester 5</option>
+<option value="DCS_S6">Semester 6</option>
+</optgroup>
+
+<option value="DIB">Diploma in Business</option>
+<option value="DAS">Diploma in Airline Services</option>
+</select></b>
+</td>
+<td><b>D.O.B</b></td>
+<td><input type=date name=dob></td>
+</tr>
+</table></td></tr>
+<tr>
+<td align=center><table style="border:1px solid black;boder-collapse:collapse;">
+<tr>
+<td style="color:blue;"><b><u>Questions</u></b></td>
+</tr>
+<tr>
+<td style="color:red;"><b><u>Please answer all question</u></b></td>
+</tr>
+<tr>
+<td>1)Have you grasped the content of the Website Design so far?</td>
+<td><input type=radio name=choice value=YES>YES<br>
+<input type=radio name=choice value=NO>NO</td>
+</tr>
+<br><br>
+<tr>
+<td>2)Can you now create a simple but interactive website?</td>
+<td><input type=radio name=choice value=YES>YES<br>
+<input type=radio name=choice value=NO>NO</td>
+</tr>
+<br><br>
+<tr>
+<td>3)What have you learned so far?</td>
+<td><b><input type=checkbox name=learned value=knowkedge>Knowledge<br>
+<input type=checkbox name=learned value=practical>Practical Skills<br>
+<input type=checkbox name=learned value=problem>Problem Solving<br>
+<input type=checkbox name=learned value=self>Self-Exploration Skills<br>
+</b></td>
+</tr>
+<br><br>
+<tr>
+<td>4)Wish items/suggestions</td><br>
+<td><textarea row=4 cols=30></textarea></td>
+</tr>
+</table>
+</td></tr>
+</table>
+
+ 
+
+
+<br>
+<input type=submit value=Submit>
+<input type=reset value=Reset>
+<br>
+
+</form>
+</center>
+</body>
