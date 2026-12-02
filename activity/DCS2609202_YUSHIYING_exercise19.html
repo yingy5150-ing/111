@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Subject Selection</title>
+</head>
+<body>
+<h2>Subject Selection</h2>
+
+<label for="course">Course:</label>
+<select id="course" onchange="changeSubject()">
+<option value="0">-- Select Course --</option>
+<option value="DCS">DCS</option>
+<option value="DIB">DIB</option>
+<option value="DAS">DAS</option>
+</select>
+
+<br><br>
+
+<label for="subject">Subject:</label>
+<select id="subject">
+<option value="0">-- Select Course First --</option>
+</select>
+
+<script>
+var subjects = {
+ DCS: ["Computer System", "Website Design", "IT & Application", "Programming Fundamentals"],
+ DIB: ["Principles of Management", "Marketing", "Accounting", "Business Law"],
+ DAS: ["Airline Operations", "Customer Service", "Aviation Safety", "Airport Management"]
+};
+
+    function changeSubject() {
+      var course = document.getElementById("course").value;
+      var subject = document.getElementById("subject");
+
+      
+      subject.innerHTML = "";
+
+      
+      if (course === "") {
+        subject.options[0] = new Option("-- Select Course First --", "");
+        return;
+      }
+
+      
+      subject.options[0] = new Option("-- Select Subject --", "");
+      for (var i = 0; i < subjects[course].length; i++) {
+        subject.options[i + 1] = new Option(subjects[course][i], subjects[course][i]);
+      }
+    }
+  </script>
+</body>
+</html>
